@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para mi Amor 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* RESET Y CONFIGURACIÓN BÁSICA */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            position: fixed;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b69 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            color: white;
+        }
+
+        /* CONTENEDOR PRINCIPAL */
+        .container {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* PANTALLA DE INICIO */
+        .start-screen {
+            text-align: center;
+            animation: fadeIn 1s ease;
+        }
+
+        .title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            color: #ff4d8d;
+            text-shadow: 0 0 20px rgba(255, 77, 141, 0.5);
+        }
+
+        /* CORAZÓN PULSANTE */
+        .pulse-heart {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #ff4d8d, #ff8fab);
+            margin: 2rem auto;
+            position: relative;
+            transform: rotate(-45deg);
+            cursor: pointer;
+            animation: heartbeat 1.2s infinite;
+            border-radius: 0 0 0 15px;
+            box-shadow: 
+                0 0 30px rgba(255, 77, 141, 0.6),
+                inset 0 0 20px rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .pulse-heart:active {
+            transform: rotate(-45deg) scale(0.95);
+        }
+
+        .pulse-heart::before,
+        .pulse-heart::after {
+            content: '';
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, #ff4d8d, #ff8fab);
+            border-radius: 50%;
+        }
+
+        .pulse-heart::before {
+            top: -60px;
+            left: 0;
+        }
+
+        .pulse-heart::after {
+            left: 60px;
+            top: 0;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: rotate(-45deg) scale(1);
+                box-shadow: 0 0 30px rgba(255, 77, 141, 0.6);
+            }
+            50% {
+                transform: rotate(-45deg) scale(1.1);
+                box-shadow: 0 0 40px rgba(255, 77, 141, 0.8);
+            }
+        }
+
+        .tap-text {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.8);
+            margin-top: 1rem;
+            animation: pulseText 2s infinite;
+        }
+
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* ÁRBOL DE CORAZONES */
+        .tree-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 400px;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .tree-container.active {
+            animation: fadeInUp 1s forwards;
+            pointer-events: all;
+        }
+
+        .trunk {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 0;
+            background: linear-gradient(to top, #8b4513, #a0522d);
+            border-radius: 10px;
+            animation: growTrunk 1.5s 0.5s forwards;
+        }
+
+        .branch {
+            position: absolute;
+            background: linear-gradient(to right, #8b4513, #a0522d);
+            border-radius: 5px;
+            transform-origin: bottom center;
+        }
+
+        /* CORAZONES COMO HOJAS */
+        .tree-heart {
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(45deg, #ff4d8d, #ff8fab);
+            transform: rotate(-45deg) scale(0);
+            animation: growHeart 0.8s forwards;
+            filter: drop-shadow(0 0 10px rgba(255, 77, 141, 0.6));
+            border-radius: 0 0 0 8px;
+        }
+
+        .tree-heart::before,
+        .tree-heart::after {
+            content: '';
+            position: absolute;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(45deg, #ff4d8d, #ff8fab);
+            border-radius: 50%;
+        }
+
+        .tree-heart::before {
+            top: -17.5px;
+            left: 0;
+        }
+
+        .tree-heart::after {
+            left: 17.5px;
+            top: 0;
+        }
+
+        /* TEXTO DE LA PREGUNTA */
+        .question-container {
+            position: absolute;
+            top: 20%;
+            width: 90%;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .question-container.active {
+            animation: fadeInUp 0.8s 2.5s forwards;
+        }
+
+        .question {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            line-height: 1.4;
+            margin-bottom: 2rem;
+        }
+
+        .name {
+            color: #ff4d8d;
+            font-size: 2.4rem;
+            display: block;
+            text-shadow: 0 0 15px rgba(255, 77, 141, 0.5);
+        }
+
+        /* BOTONES */
+        .buttons-container {
+            position: absolute;
+            bottom: 15%;
+            width: 90%;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .buttons-container.active {
+            animation: fadeInUp 0.8s 3s forwards;
+        }
+
+        .btn {
+            padding: 18px 30px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff4d8d, #ff8fab);
+            color: white;
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #6c63ff, #9d99ff);
+            color: white;
+            position: relative;
+        }
+
+        /* MENSAJE FINAL */
+        .final-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            opacity: 0;
+            width: 90%;
+            pointer-events: none;
+        }
+
+        .final-container.active {
+            animation: fadeIn 1s forwards;
+            pointer-events: all;
+        }
+
+        .final-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 2rem;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+            line-height: 1.3;
+        }
+
+        /* CORAZONES CAYENDO */
+        .falling-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .falling-heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 0 5px rgba(255, 77, 141, 0.7));
+        }
+
+        /* ANIMACIONES */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes growTrunk {
+            to {
+                height: 200px;
+            }
+        }
+
+        @keyframes growHeart {
+            to {
+                transform: rotate(-45deg) scale(1);
+            }
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px rgba(255, 77, 141, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 20px rgba(255, 77, 141, 0.8);
+            }
+        }
+
+        /* ESTRELLAS DE FONDO */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.8; }
+        }
+
+        /* OCULTAR ELEMENTOS */
+        .hidden {
+            display: none !important;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .pulse-heart {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .pulse-heart::before,
+            .pulse-heart::after {
+                width: 100px;
+                height: 100px;
+            }
+            
+            .pulse-heart::before {
+                top: -50px;
+            }
+            
+            .pulse-heart::after {
+                left: 50px;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+            
+            .final-message {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 16px 25px;
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .tree-container {
+                height: 350px;
+            }
+            
+            .trunk {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- FONDO DE ESTRELLAS -->
+    <div class="stars" id="stars"></div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div class="container">
+        <!-- PANTALLA INICIAL -->
+        <div class="start-screen" id="startScreen">
+            <h1 class="title">Para mi Amor</h1>
+            <div class="pulse-heart" id="pulseHeart"></div>
+            <p class="tap-text">Toca el corazón para comenzar 💝</p>
+        </div>
+
+        <!-- ÁRBOL DE CORAZONES -->
+        <div class="tree-container" id="treeContainer">
+            <div class="trunk"></div>
+            <!-- Las ramas y corazones se generarán con JavaScript -->
+        </div>
+
+        <!-- PREGUNTA -->
+        <div class="question-container" id="questionContainer">
+            <h2 class="question">
+                Mi querida <span class="name" id="girlfriendName">Jessika</span>,<br>
+                ¿quieres ser mi San Valentín?
+            </h2>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="buttons-container" id="buttonsContainer">
+            <button class="btn btn-yes" id="btnYes">¡Sí, por supuesto! 💕</button>
+            <button class="btn btn-no" id="btnNo">Claro que sí 😍</button>
+        </div>
+
+        <!-- MENSAJE FINAL -->
+        <div class="final-container" id="finalContainer">
+            <h2 class="final-message">
+                ¡Sabía que dirías que sí!<br>
+                Te amo con todo mi corazón 💖
+            </h2>
+            <button class="btn btn-yes" id="btnRestart">Ver de nuevo ✨</button>
+        </div>
+
+        <!-- CORAZONES CAYENDO -->
+        <div class="falling-hearts" id="fallingHearts"></div>
+    </div>
+
+    <script>
+        // CONFIGURACIÓN INICIAL
+        const config = {
+            girlfriendName: "Jessika", // Cambia este nombre
+            heartColors: ['#ff4d8d', '#ff758f', '#ff8fab', '#ffb3c1'],
+            treeHeartsCount: 25,
+            fallingHeartsCount: 50
+        };
+
+        // ELEMENTOS DEL DOM
+        const elements = {
+            startScreen: document.getElementById('startScreen'),
+            pulseHeart: document.getElementById('pulseHeart'),
+            treeContainer: document.getElementById('treeContainer'),
+            questionContainer: document.getElementById('questionContainer'),
+            buttonsContainer: document.getElementById('buttonsContainer'),
+            finalContainer: document.getElementById('finalContainer'),
+            btnYes: document.getElementById('btnYes'),
+            btnNo: document.getElementById('btnNo'),
+            btnRestart: document.getElementById('btnRestart'),
+            fallingHearts: document.getElementById('fallingHearts'),
+            stars: document.getElementById('stars'),
+            girlfriendName: document.getElementById('girlfriendName')
+        };
+
+        // ESTADO DE LA APLICACIÓN
+        let state = {
+            animationStarted: false,
+            treeCreated: false
+        };
+
+        // INICIALIZACIÓN
+        function init() {
+            // Configurar nombre
+            elements.girlfriendName.textContent = config.girlfriendName;
+            
+            // Crear estrellas de fondo
+            createStars();
+            
+            // Configurar eventos
+            setupEventListeners();
+            
+            // Pre-cargar animaciones
+            preloadAnimations();
+        }
+
+        // CREAR ESTRELLAS DE FONDO
+        function createStars() {
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                star.style.opacity = Math.random() * 0.5 + 0.2;
+                elements.stars.appendChild(star);
+            }
+        }
+
+        // CONFIGURAR EVENTOS
+        function setupEventListeners() {
+            // Corazón pulsante (inicio)
+            elements.pulseHeart.addEventListener('click', startMainAnimation);
+            elements.pulseHeart.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                startMainAnimation();
+            }, { passive: false });
+
+            // Botón SÍ
+            elements.btnYes.addEventListener('click', showFinalMessage);
+            elements.btnYes.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                showFinalMessage();
+            }, { passive: false });
+
+            // Botón NO (travieso)
+            elements.btnNo.addEventListener('mouseover', moveButton);
+            elements.btnNo.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                moveButton();
+            }, { passive: false });
+
+            elements.btnNo.addEventListener('click', (e) => {
+                e.preventDefault();
+                moveButton();
+            });
+
+            // Botón reiniciar
+            elements.btnRestart.addEventListener('click', restartAnimation);
+        }
+
+        // ANIMACIÓN PRINCIPAL
+        function startMainAnimation() {
+            if (state.animationStarted) return;
+            state.animationStarted = true;
+
+            // 1. Ocultar pantalla inicial con animación
+            elements.startScreen.style.animation = 'fadeIn 0.5s ease reverse forwards';
+            
+            // 2. Crear árbol después de un breve delay
+            setTimeout(() => {
+                elements.startScreen.classList.add('hidden');
+                createTree();
+            }, 500);
+        }
+
+        // CREAR ÁRBOL DE CORAZONES
+        function createTree() {
+            if (state.treeCreated) return;
+            state.treeCreated = true;
+
+            // Mostrar contenedor del árbol
+            elements.treeContainer.classList.add('active');
+
+            // Crear ramas después de que crezca el tronco
+            setTimeout(() => {
+                createBranches();
+                
+                // Crear corazones como hojas
+                createTreeHearts();
+                
+                // Mostrar pregunta
+                setTimeout(() => {
+                    elements.questionContainer.classList.add('active');
+                    
+                    // Mostrar botones
+                    setTimeout(() => {
+                        elements.buttonsContainer.classList.add('active');
+                    }, 500);
+                }, 1000);
+            }, 1500);
+        }
+
+        // CREAR RAMAS DEL ÁRBOL
+        function createBranches() {
+            const branchData = [
+                { left: '50%', bottom: '160px', width: '60px', height: '8px', rotate: '-30deg' },
+                { left: '50%', bottom: '160px', width: '60px', height: '8px', rotate: '30deg' },
+                { left: '50%', bottom: '120px', width: '50px', height: '6px', rotate: '-45deg' },
+                { left: '50%', bottom: '120px', width: '50px', height: '6px', rotate: '45deg' },
+                { left: '50%', bottom: '80px', width: '40px', height: '5px', rotate: '-60deg' },
+                { left: '50%', bottom: '80px', width: '40px', height: '5px', rotate: '60deg' }
+            ];
+
+            branchData.forEach((branch, index) => {
+                setTimeout(() => {
+                    const branchEl = document.createElement('div');
+                    branchEl.className = 'branch';
+                    branchEl.style.left = branch.left;
+                    branchEl.style.bottom = branch.bottom;
+                    branchEl.style.width = branch.width;
+                    branchEl.style.height = branch.height;
+                    branchEl.style.transform = `rotate(${branch.rotate})`;
+                    elements.treeContainer.appendChild(branchEl);
+                }, index * 100);
+            });
+        }
+
+        // CREAR CORAZONES EN EL ÁRBOL
+        function createTreeHearts() {
+            const positions = [
+                // Posiciones estratégicas para el árbol
+                { left: '45%', top: '35%' }, { left: '55%', top: '35%' },
+                { left: '40%', top: '45%' }, { left: '60%', top: '45%' },
+                { left: '35%', top: '55%' }, { left: '65%', top: '55%' },
+                { left: '30%', top: '65%' }, { left: '70%', top: '65%' },
+                { left: '50%', top: '30%' }, { left: '50%', top: '40%' },
+                { left: '50%', top: '50%' }, { left: '50%', top: '60%' },
+                { left: '43%', top: '38%' }, { left: '57%', top: '38%' },
+                { left: '38%', top: '48%' }, { left: '62%', top: '48%' },
+                { left: '33%', top: '58%' }, { left: '67%', top: '58%' },
+                { left: '28%', top: '68%' }, { left: '72%', top: '68%' },
+                { left: '47%', top: '42%' }, { left: '53%', top: '42%' },
+                { left: '42%', top: '52%' }, { left: '58%', top: '52%' },
+                { left: '37%', top: '62%' }
+            ];
+
+            positions.forEach((pos, index) => {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'tree-heart';
+                    
+                    // Color aleatorio
+                    const colorIndex = Math.floor(Math.random() * config.heartColors.length);
+                    const color = config.heartColors[colorIndex];
+                    heart.style.background = `linear-gradient(45deg, ${color}, ${color}99)`;
+                    
+                    // Posición
+                    heart.style.left = pos.left;
+                    heart.style.top = pos.top;
+                    
+                    // Delay de animación
+                    heart.style.animationDelay = `${index * 0.05}s`;
+                    
+                    elements.treeContainer.appendChild(heart);
+                }, index * 50);
+            });
+        }
+
+        // MOSTRAR MENSAJE FINAL
+        function showFinalMessage() {
+            // Ocultar elementos actuales
+            elements.questionContainer.classList.remove('active');
+            elements.buttonsContainer.classList.remove('active');
+            elements.treeContainer.classList.remove('active');
+            
+            // Esperar a que desaparezcan
+            setTimeout(() => {
+                elements.questionContainer.classList.add('hidden');
+                elements.buttonsContainer.classList.add('hidden');
+                elements.treeContainer.classList.add('hidden');
+                
+                // Mostrar mensaje final
+                elements.finalContainer.classList.add('active');
+                
+                // Crear lluvia de corazones
+                createFallingHearts();
+                
+                // Continuar con la lluvia
+                setInterval(createFallingHearts, 2000);
+            }, 500);
+        }
+
+        // CREAR CORAZONES CAYENDO
+        function createFallingHearts() {
+            const hearts = ['💖', '💕', '💗', '💓', '💞', '💘'];
+            
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'falling-heart';
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    
+                    // Posición aleatoria
+                    heart.style.left = `${Math.random() * 100}%`;
+                    
+                    // Tamaño aleatorio
+                    const size = 20 + Math.random() * 30;
+                    heart.style.fontSize = `${size}px`;
+                    
+                    // Duración y delay aleatorios
+                    const duration = 3 + Math.random() * 4;
+                    heart.style.animation = `fall ${duration}s linear forwards`;
+                    heart.style.animationDelay = `${Math.random()}s`;
+                    
+                    elements.fallingHearts.appendChild(heart);
+                    
+                    // Remover después de la animación
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, duration * 1000);
+                }, i * 100);
+            }
+        }
+
+        // MOVER BOTÓN NO
+        function moveButton() {
+            const button = elements.btnNo;
+            const container = elements.buttonsContainer;
+            
+            // Obtener dimensiones
+            const containerRect = container.getBoundingClientRect();
+            const buttonRect = button.getBoundingClientRect();
+            
+            // Calcular nueva posición dentro del contenedor
+            const maxX = containerRect.width - buttonRect.width - 20;
+            const maxY = containerRect.height - buttonRect.height - 20;
+            
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+            
+            // Aplicar nueva posición
+            button.style.position = 'absolute';
+            button.style.left = `${newX}px`;
+            button.style.top = `${newY}px`;
+            
+            // Efecto de vibración en móvil
+            if (navigator.vibrate) {
+                navigator.vibrate(30);
+            }
+        }
+
+        // REINICIAR ANIMACIÓN
+        function restartAnimation() {
+            // Resetear estado
+            state.animationStarted = false;
+            state.treeCreated = false;
+            
+            // Limpiar elementos dinámicos
+            elements.treeContainer.innerHTML = '<div class="trunk"></div>';
+            elements.fallingHearts.innerHTML = '';
+            
+            // Ocultar mensaje final
+            elements.finalContainer.classList.remove('active');
+            
+            // Mostrar pantalla inicial
+            setTimeout(() => {
+                elements.finalContainer.classList.add('hidden');
+                elements.startScreen.classList.remove('hidden');
+                elements.startScreen.style.animation = 'fadeIn 1s ease forwards';
+            }, 500);
+        }
+
+        // PRE-CARGAR ANIMACIONES
+        function preloadAnimations() {
+            // Forzar renderizado inicial
+            void elements.startScreen.offsetWidth;
+        }
+
+        // PREVENIR COMPORTAMIENTOS NO DESEADOS EN MÓVIL
+        document.addEventListener('touchmove', (e) => {
+            if (e.target.classList.contains('btn') || e.target === elements.pulseHeart) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        document.addEventListener('gesturestart', (e) => {
+            e.preventDefault();
+        });
+
+        // INICIAR LA APLICACIÓN CUANDO EL DOM ESTÉ LISTO
+        document.addEventListener('DOMContentLoaded', init);
+        
+        // INICIAR TAMBIÉN CUANDO LA VENTANA SE CARGA
+        window.addEventListener('load', () => {
+            // Asegurar que todo esté listo
+            setTimeout(init, 100);
+        });
+    </script>
+</body>
+</html>
